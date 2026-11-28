@@ -1,0 +1,17 @@
+/payload/
+/release/
+/build/
+/dist/
+__pycache__/
+*.pyc
+*.iso
+*.rvz
+*.dol
+*.fpk
+*.thp
+*.whd
+*.ssd
+*.wav
+*.otf
+*.ttf
+.venv/

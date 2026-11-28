@@ -1,0 +1,206 @@
+[
+  {
+    "path": "Externals/FFmpeg-bin",
+    "sha": "9bc087fbca36ce5a85eb4fd73f0c73813593e5a2",
+    "repository": "https://github.com/dolphin-emu/ext-win-ffmpeg",
+    "source_archive": "https://codeload.github.com/dolphin-emu/ext-win-ffmpeg/tar.gz/9bc087fbca36ce5a85eb4fd73f0c73813593e5a2"
+  },
+  {
+    "path": "Externals/Qt",
+    "sha": "306289108d29a4b31a5460f7b55d28fde7b96d1b",
+    "repository": "https://github.com/dolphin-emu/ext-win-qt",
+    "source_archive": "https://codeload.github.com/dolphin-emu/ext-win-qt/tar.gz/306289108d29a4b31a5460f7b55d28fde7b96d1b"
+  },
+  {
+    "path": "Externals/SDL/SDL",
+    "sha": "f87239e71e42da91ca317a12eefb82cfbf3393eb",
+    "repository": "https://github.com/libsdl-org/SDL",
+    "source_archive": "https://codeload.github.com/libsdl-org/SDL/tar.gz/f87239e71e42da91ca317a12eefb82cfbf3393eb"
+  },
+  {
+    "path": "Externals/SFML/SFML",
+    "sha": "0fa201c969e48ecc253581c5841ce73f44d42f49",
+    "repository": "https://github.com/SFML/SFML",
+    "source_archive": "https://codeload.github.com/SFML/SFML/tar.gz/0fa201c969e48ecc253581c5841ce73f44d42f49"
+  },
+  {
+    "path": "Externals/Vulkan-Headers",
+    "sha": "39f924b810e561fd86b2558b6711ca68d4363f68",
+    "repository": "https://github.com/KhronosGroup/Vulkan-Headers",
+    "source_archive": "https://codeload.github.com/KhronosGroup/Vulkan-Headers/tar.gz/39f924b810e561fd86b2558b6711ca68d4363f68"
+  },
+  {
+    "path": "Externals/VulkanMemoryAllocator",
+    "sha": "3bab6924988e5f19bf36586a496156cf72f70d9f",
+    "repository": "https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator",
+    "source_archive": "https://codeload.github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator/tar.gz/3bab6924988e5f19bf36586a496156cf72f70d9f"
+  },
+  {
+    "path": "Externals/bzip2/bzip2",
+    "sha": "6a8690fc8d26c815e798c588f796eabe9d684cf0",
+    "repository": "https://gitlab.com/bzip2/bzip2",
+    "source_archive": "https://gitlab.com/bzip2/bzip2/-/archive/6a8690fc8d26c815e798c588f796eabe9d684cf0/source.tar.gz"
+  },
+  {
+    "path": "Externals/cpp-ipc/cpp-ipc",
+    "sha": "b6cbbc940e25ff898f09a40b107781cef6027b13",
+    "repository": "https://github.com/mutouyun/cpp-ipc",
+    "source_archive": "https://codeload.github.com/mutouyun/cpp-ipc/tar.gz/b6cbbc940e25ff898f09a40b107781cef6027b13"
+  },
+  {
+    "path": "Externals/cpp-optparse/cpp-optparse",
+    "sha": "2265d647232249a53a03b411099863ceca35f0d3",
+    "repository": "https://github.com/weisslj/cpp-optparse",
+    "source_archive": "https://codeload.github.com/weisslj/cpp-optparse/tar.gz/2265d647232249a53a03b411099863ceca35f0d3"
+  },
+  {
+    "path": "Externals/cubeb/cubeb",
+    "sha": "54217bca3f3e0cd53c073690a23dd25d83557909",
+    "repository": "https://github.com/mozilla/cubeb",
+    "source_archive": "https://codeload.github.com/mozilla/cubeb/tar.gz/54217bca3f3e0cd53c073690a23dd25d83557909"
+  },
+  {
+    "path": "Externals/curl/curl",
+    "sha": "cfbfb65047e85e6b08af65fe9cdbcf68e9ad496a",
+    "repository": "https://github.com/curl/curl",
+    "source_archive": "https://codeload.github.com/curl/curl/tar.gz/cfbfb65047e85e6b08af65fe9cdbcf68e9ad496a"
+  },
+  {
+    "path": "Externals/enet/enet",
+    "sha": "2662c0de09e36f2a2030ccc2c528a3e4c9e8138a",
+    "repository": "https://github.com/lsalzman/enet",
+    "source_archive": "https://codeload.github.com/lsalzman/enet/tar.gz/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a"
+  },
+  {
+    "path": "Externals/fmt/fmt",
+    "sha": "e424e3f2e607da02742f73db84873b8084fc714c",
+    "repository": "https://github.com/fmtlib/fmt",
+    "source_archive": "https://codeload.github.com/fmtlib/fmt/tar.gz/e424e3f2e607da02742f73db84873b8084fc714c"
+  },
+  {
+    "path": "Externals/glslang/glslang",
+    "sha": "a57276bf558f5cf94d3a9854ebdf5a2236849a5a",
+    "repository": "https://github.com/KhronosGroup/glslang",
+    "source_archive": "https://codeload.github.com/KhronosGroup/glslang/tar.gz/a57276bf558f5cf94d3a9854ebdf5a2236849a5a"
+  },
+  {
+    "path": "Externals/gtest",
+    "sha": "eb2d85edd0bff7a712b6aff147cd9f789f0d7d0b",
+    "repository": "https://github.com/google/googletest",
+    "source_archive": "https://codeload.github.com/google/googletest/tar.gz/eb2d85edd0bff7a712b6aff147cd9f789f0d7d0b"
+  },
+  {
+    "path": "Externals/hidapi/hidapi-src",
+    "sha": "d6b2a974608dec3b76fb1e36c189f22b9cf3650c",
+    "repository": "https://github.com/libusb/hidapi",
+    "source_archive": "https://codeload.github.com/libusb/hidapi/tar.gz/d6b2a974608dec3b76fb1e36c189f22b9cf3650c"
+  },
+  {
+    "path": "Externals/imgui/imgui",
+    "sha": "45acd5e0e82f4c954432533ae9985ff0e1aad6d5",
+    "repository": "https://github.com/ocornut/imgui",
+    "source_archive": "https://codeload.github.com/ocornut/imgui/tar.gz/45acd5e0e82f4c954432533ae9985ff0e1aad6d5"
+  },
+  {
+    "path": "Externals/implot/implot",
+    "sha": "3da8bd34299965d3b0ab124df743fe3e076fa222",
+    "repository": "https://github.com/epezent/implot",
+    "source_archive": "https://codeload.github.com/epezent/implot/tar.gz/3da8bd34299965d3b0ab124df743fe3e076fa222"
+  },
+  {
+    "path": "Externals/libadrenotools",
+    "sha": "8fae8ce254dfc1344527e05301e43f37dea2df80",
+    "repository": "https://github.com/bylaws/libadrenotools",
+    "source_archive": "https://codeload.github.com/bylaws/libadrenotools/tar.gz/8fae8ce254dfc1344527e05301e43f37dea2df80"
+  },
+  {
+    "path": "Externals/libspng/libspng",
+    "sha": "fb768002d4288590083a476af628e51c3f1d47cd",
+    "repository": "https://github.com/randy408/libspng",
+    "source_archive": "https://codeload.github.com/randy408/libspng/tar.gz/fb768002d4288590083a476af628e51c3f1d47cd"
+  },
+  {
+    "path": "Externals/libusb/libusb",
+    "sha": "15a7ebb4d426c5ce196684347d2b7cafad862626",
+    "repository": "https://github.com/libusb/libusb",
+    "source_archive": "https://codeload.github.com/libusb/libusb/tar.gz/15a7ebb4d426c5ce196684347d2b7cafad862626"
+  },
+  {
+    "path": "Externals/lz4/lz4",
+    "sha": "5fc0630a0ed55e9755b0fe3990cd021ae1c3edc1",
+    "repository": "https://github.com/lz4/lz4",
+    "source_archive": "https://codeload.github.com/lz4/lz4/tar.gz/5fc0630a0ed55e9755b0fe3990cd021ae1c3edc1"
+  },
+  {
+    "path": "Externals/mGBA/mgba",
+    "sha": "0b40863f64d0940f333fa1c638e75f86f8a26a33",
+    "repository": "https://github.com/mgba-emu/mgba",
+    "source_archive": "https://codeload.github.com/mgba-emu/mgba/tar.gz/0b40863f64d0940f333fa1c638e75f86f8a26a33"
+  },
+  {
+    "path": "Externals/miniupnpc/miniupnp",
+    "sha": "bf4215a7574f88aa55859db9db00e3ae58cf42d6",
+    "repository": "https://github.com/miniupnp/miniupnp",
+    "source_archive": "https://codeload.github.com/miniupnp/miniupnp/tar.gz/bf4215a7574f88aa55859db9db00e3ae58cf42d6"
+  },
+  {
+    "path": "Externals/minizip-ng/minizip-ng",
+    "sha": "55db144e03027b43263e5ebcb599bf0878ba58de",
+    "repository": "https://github.com/zlib-ng/minizip-ng",
+    "source_archive": "https://codeload.github.com/zlib-ng/minizip-ng/tar.gz/55db144e03027b43263e5ebcb599bf0878ba58de"
+  },
+  {
+    "path": "Externals/pugixml/pugixml",
+    "sha": "ee86beb30e4973f5feffe3ce63bfa4fbadf72f38",
+    "repository": "https://github.com/zeux/pugixml",
+    "source_archive": "https://codeload.github.com/zeux/pugixml/tar.gz/ee86beb30e4973f5feffe3ce63bfa4fbadf72f38"
+  },
+  {
+    "path": "Externals/rcheevos/rcheevos",
+    "sha": "926e4608f8dca7989267c787bbefb3ab1c835ac5",
+    "repository": "https://github.com/RetroAchievements/rcheevos",
+    "source_archive": "https://codeload.github.com/RetroAchievements/rcheevos/tar.gz/926e4608f8dca7989267c787bbefb3ab1c835ac5"
+  },
+  {
+    "path": "Externals/spirv_cross/SPIRV-Cross",
+    "sha": "ebe2aa0cd80f5eb5cd8a605da604cacf72205f3b",
+    "repository": "https://github.com/KhronosGroup/SPIRV-Cross",
+    "source_archive": "https://codeload.github.com/KhronosGroup/SPIRV-Cross/tar.gz/ebe2aa0cd80f5eb5cd8a605da604cacf72205f3b"
+  },
+  {
+    "path": "Externals/tinygltf/tinygltf",
+    "sha": "c5641f2c22d117da7971504591a8f6a41ece488b",
+    "repository": "https://github.com/syoyo/tinygltf",
+    "source_archive": "https://codeload.github.com/syoyo/tinygltf/tar.gz/c5641f2c22d117da7971504591a8f6a41ece488b"
+  },
+  {
+    "path": "Externals/watcher/watcher",
+    "sha": "b03bdcfc11549df595b77239cefe2643943a3e2f",
+    "repository": "https://github.com/e-dant/watcher",
+    "source_archive": "https://codeload.github.com/e-dant/watcher/tar.gz/b03bdcfc11549df595b77239cefe2643943a3e2f"
+  },
+  {
+    "path": "Externals/wil",
+    "sha": "7447d38337abf23a5c2286305b743506455aa9cc",
+    "repository": "https://github.com/microsoft/wil",
+    "source_archive": "https://codeload.github.com/microsoft/wil/tar.gz/7447d38337abf23a5c2286305b743506455aa9cc"
+  },
+  {
+    "path": "Externals/xxhash/xxHash",
+    "sha": "e626a72bc2321cd320e953a0ccf1584cad60f363",
+    "repository": "https://github.com/Cyan4973/xxHash",
+    "source_archive": "https://codeload.github.com/Cyan4973/xxHash/tar.gz/e626a72bc2321cd320e953a0ccf1584cad60f363"
+  },
+  {
+    "path": "Externals/zlib-ng/zlib-ng",
+    "sha": "ce01b1e41da298334f8214389cc9369540a7560f",
+    "repository": "https://github.com/zlib-ng/zlib-ng",
+    "source_archive": "https://codeload.github.com/zlib-ng/zlib-ng/tar.gz/ce01b1e41da298334f8214389cc9369540a7560f"
+  },
+  {
+    "path": "Externals/zstd/zstd",
+    "sha": "711e17da98510a3567bf47f85a08a76f64811474",
+    "repository": "https://github.com/facebook/zstd",
+    "source_archive": "https://codeload.github.com/facebook/zstd/tar.gz/711e17da98510a3567bf47f85a08a76f64811474"
+  }
+]

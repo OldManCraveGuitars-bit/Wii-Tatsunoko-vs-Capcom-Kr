@@ -1,0 +1,100 @@
+{
+  "version": "0.9",
+  "date": "2026-11-28",
+  "prerelease": true,
+  "passed": true,
+  "original_game_disc_id": "STKJ08",
+  "source_rvz_after_apply": {
+    "file": "Tatsunoko vs. Capcom - Ultimate All-Stars (Japan).rvz",
+    "bytes": 1518258708,
+    "sha256": "8d00050286499e08a4cb18c1a70a6aadf802b8026cc44f56b813eba5ecacbd0e"
+  },
+  "verified_output": {
+    "file": "verified-v0.9.iso",
+    "bytes": 4699979776,
+    "sha256": "ae6c8c682bea2a4146918a9b73283b5b11b48123dfa379c1f82c3f6466e791c3"
+  },
+  "release_exe": {
+    "file": "Wii-Tatsunoko-vs-Capcom-Kr-Patcher-v0.9.exe",
+    "bytes": 64785555,
+    "sha256": "2eb41ee4a430a690f4112227dd6984557a1d7b759102b1a4598a8501ba62886c"
+  },
+  "unit_tests": {
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "real_AES_and_VCDIFF": true
+  },
+  "frozen_payload_self_test": {
+    "passed": true,
+    "version": "0.9",
+    "payload_integrity": true
+  },
+  "frozen_RVZ_apply": {
+    "passed": true,
+    "version": "0.9",
+    "output": "verified-v0.9.iso",
+    "bytes": 4699979776,
+    "sha256": "ae6c8c682bea2a4146918a9b73283b5b11b48123dfa379c1f82c3f6466e791c3",
+    "source_iso_sha256": "1374c528d149de7196ed37a46583b85ae066eada40dcd7447ae6b1784845182d",
+    "source_unchanged": true,
+    "elapsed_seconds": 134.07
+  },
+  "source_gui_smoke": {
+    "passed": true,
+    "width": 820,
+    "height": 615,
+    "title": "타츠노코 vs. 캡콤 한국어 패처 v0.9"
+  },
+  "source_input_hash_unchanged": true,
+  "output_hash_independently_recomputed": true,
+  "temporary_apply_workspace_removed": true,
+  "screenshots": [
+    {
+      "file": "docs/images/title-screen.png",
+      "frame": 2250,
+      "bytes": 509308,
+      "sha256": "c3823ed38b0397bf7f3238776b41c082fc7f2b0feb40c3340e268590b2e1a56d",
+      "actual_final_ISO_capture": true
+    },
+    {
+      "file": "docs/images/main-menu.png",
+      "frame": 2400,
+      "bytes": 413129,
+      "sha256": "a6ab8a68c2c12e5a66c12cda8b8494ffd0e89edcfebdc162839807f688308f61",
+      "actual_final_ISO_capture": true
+    },
+    {
+      "file": "docs/images/character-select.png",
+      "frame": 3000,
+      "bytes": 595377,
+      "sha256": "de99d19834e39a79532fde79b465080ca2922fdbeb4d7d44a818109fa6ac9c4f",
+      "actual_final_ISO_capture": true
+    },
+    {
+      "file": "docs/images/versus.png",
+      "frame": 3200,
+      "bytes": 520904,
+      "sha256": "d2e49c9c3442e82cbbbcfdc5d24728d9d17bada393fd040b12c552dc0563dd16",
+      "actual_final_ISO_capture": true
+    },
+    {
+      "file": "docs/images/battle-caption.png",
+      "frame": 3800,
+      "bytes": 544009,
+      "sha256": "cf8025c60766d2318fa46e99a9c2204d559719de425b685c6d2d67acd40c174e",
+      "actual_final_ISO_capture": true
+    },
+    {
+      "file": "docs/images/battle.png",
+      "frame": 4400,
+      "bytes": 523367,
+      "sha256": "89b74a080506e42f43823f5bd10bed5489075386ead96be754997c4319568801",
+      "actual_final_ISO_capture": true
+    }
+  ],
+  "physical_Wii_testing": false,
+  "all_scenes_or_audio_or_timing_review_complete": false,
+  "suspect_voice_source_groups_remaining": 38,
+  "full_localization_goal_completed": false
+}

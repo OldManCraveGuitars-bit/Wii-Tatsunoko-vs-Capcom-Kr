@@ -1,0 +1,38 @@
+{
+  "id": "Wii-Tatsunoko-vs-Capcom-Kr",
+  "version": "0.9",
+  "disc_id": "STKJ08",
+  "normalization": "wii-data-planes-fst-source-v1",
+  "required_free_bytes": 12884901888,
+  "source_iso": {
+    "bytes": 4699979776,
+    "sha256": "1374c528d149de7196ed37a46583b85ae066eada40dcd7447ae6b1784845182d"
+  },
+  "reference_source_rvz": {
+    "bytes": 1518258708,
+    "sha256": "8d00050286499e08a4cb18c1a70a6aadf802b8026cc44f56b813eba5ecacbd0e"
+  },
+  "target_iso": {
+    "bytes": 4699979776,
+    "sha256": "ae6c8c682bea2a4146918a9b73283b5b11b48123dfa379c1f82c3f6466e791c3"
+  },
+  "source_dictionary_sha256": "53719dd9e9fa191816b0171af7af174f68833819e90e4fb02f9fde89b68c61d0",
+  "target_normal_sha256": "a12416a3be4195b94eddeba6306dff44df39e3a8a2b9634b3fba01fc7bf20100",
+  "files": [
+    {
+      "file": "bin/DolphinTool.exe",
+      "bytes": 15149568,
+      "sha256": "e8df1901e6202a724bdfe71d95c7eed18c9e5f5c7e9e7861a8e8998a93a2cecd"
+    },
+    {
+      "file": "bin/xdelta3.exe",
+      "bytes": 340480,
+      "sha256": "2081fb24a7b8a89d068b58e7d9353647d5fc1512a68bb6a37f71fc60ca84d943"
+    },
+    {
+      "file": "korean-v0.9.xdelta",
+      "bytes": 44675767,
+      "sha256": "9daba74b11874a11c934fa9de1e1ddddb33d31a4df0f4cfc243472d912be01cf"
+    }
+  ]
+}
