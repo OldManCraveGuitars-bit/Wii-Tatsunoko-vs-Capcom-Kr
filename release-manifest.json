@@ -1,6 +1,6 @@
 {
   "id": "Wii-Tatsunoko-vs-Capcom-Kr",
-  "version": "0.9",
+  "version": "0.9.5",
   "disc_id": "STKJ08",
   "normalization": "wii-data-planes-fst-source-v1",
   "required_free_bytes": 12884901888,
@@ -14,10 +14,10 @@
   },
   "target_iso": {
     "bytes": 4699979776,
-    "sha256": "ae6c8c682bea2a4146918a9b73283b5b11b48123dfa379c1f82c3f6466e791c3"
+    "sha256": "128827e82afa69a52ba69e55fc4bcb6843d86477e3434ea2a040f7a85de1c100"
   },
   "source_dictionary_sha256": "53719dd9e9fa191816b0171af7af174f68833819e90e4fb02f9fde89b68c61d0",
-  "target_normal_sha256": "a12416a3be4195b94eddeba6306dff44df39e3a8a2b9634b3fba01fc7bf20100",
+  "target_normal_sha256": "9fc21004ef9f743cab53653c778acb6cb5319a0fa3d8f1746bf0a5d9382f035a",
   "files": [
     {
       "file": "bin/DolphinTool.exe",
@@ -30,9 +30,9 @@
       "sha256": "2081fb24a7b8a89d068b58e7d9353647d5fc1512a68bb6a37f71fc60ca84d943"
     },
     {
-      "file": "korean-v0.9.xdelta",
-      "bytes": 44675767,
-      "sha256": "9daba74b11874a11c934fa9de1e1ddddb33d31a4df0f4cfc243472d912be01cf"
+      "file": "korean-v0.9.5.xdelta",
+      "bytes": 44770683,
+      "sha256": "dd5e979f50949e74ec69613cf6b8845ea87b188fe7d9c6d127076e6cdf2dc40f"
     }
   ]
 }

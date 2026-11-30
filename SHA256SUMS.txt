@@ -1,3 +1,3 @@
-2eb41ee4a430a690f4112227dd6984557a1d7b759102b1a4598a8501ba62886c  Wii-Tatsunoko-vs-Capcom-Kr-Patcher-v0.9.exe
+64da4048299fe92e58dd6b7514608face57c7c8c00dad4b0f68ea7cca185267e  Wii-Tatsunoko-vs-Capcom-Kr-Patcher-v0.9.5.exe
+6682607b04055e67a32e2ab4be2417bba9aa398301cd33829872fce4126b5c4a  release-manifest.json
 798524342ebd72ba374fbce1b542b8a5af4987f0cabfff6b41afcc65a122c276  third-party-sources.zip
-8d0f5dac403284fad12c920c3f9bf2892f14bdaa827249e0a5226651db4af859  release-manifest.json
