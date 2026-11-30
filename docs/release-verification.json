@@ -1,5 +1,5 @@
 {
-  "version": "0.9.5",
+  "version": "0.95",
   "date": "2026-12-01",
   "prerelease": true,
   "passed": true,
@@ -10,14 +10,14 @@
     "sha256": "8d00050286499e08a4cb18c1a70a6aadf802b8026cc44f56b813eba5ecacbd0e"
   },
   "verified_output": {
-    "file": "verified-v0.9.5.iso",
+    "file": "verified-v0.95.iso",
     "bytes": 4699979776,
     "sha256": "128827e82afa69a52ba69e55fc4bcb6843d86477e3434ea2a040f7a85de1c100"
   },
   "release_exe": {
-    "file": "Wii-Tatsunoko-vs-Capcom-Kr-Patcher-v0.9.5.exe",
-    "bytes": 64880558,
-    "sha256": "64da4048299fe92e58dd6b7514608face57c7c8c00dad4b0f68ea7cca185267e"
+    "file": "Wii-Tatsunoko-vs-Capcom-Kr-Patcher-v0.95.exe",
+    "bytes": 64880363,
+    "sha256": "01f9f02aa0505f5c8755daa02d6600a77afb76865df39468a1f7113a5baa7893"
   },
   "unit_tests": {
     "passed": 11,
@@ -27,18 +27,18 @@
   },
   "frozen_payload_self_test": {
     "passed": true,
-    "version": "0.9.5",
+    "version": "0.95",
     "payload_integrity": true
   },
   "frozen_RVZ_apply": {
     "passed": true,
-    "version": "0.9.5",
-    "output": "verified-v0.9.5.iso",
+    "version": "0.95",
+    "output": "verified-v0.95.iso",
     "bytes": 4699979776,
     "sha256": "128827e82afa69a52ba69e55fc4bcb6843d86477e3434ea2a040f7a85de1c100",
     "source_iso_sha256": "1374c528d149de7196ed37a46583b85ae066eada40dcd7447ae6b1784845182d",
     "source_unchanged": true,
-    "elapsed_seconds": 114.17
+    "elapsed_seconds": 111.61
   },
   "source_input_hash_unchanged": true,
   "output_hash_independently_recomputed": true,

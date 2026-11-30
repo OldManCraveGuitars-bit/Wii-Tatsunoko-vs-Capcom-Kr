@@ -1,6 +1,6 @@
 {
   "id": "Wii-Tatsunoko-vs-Capcom-Kr",
-  "version": "0.9.5",
+  "version": "0.95",
   "disc_id": "STKJ08",
   "normalization": "wii-data-planes-fst-source-v1",
   "required_free_bytes": 12884901888,
@@ -30,7 +30,7 @@
       "sha256": "2081fb24a7b8a89d068b58e7d9353647d5fc1512a68bb6a37f71fc60ca84d943"
     },
     {
-      "file": "korean-v0.9.5.xdelta",
+      "file": "korean-v0.95.xdelta",
       "bytes": 44770683,
       "sha256": "dd5e979f50949e74ec69613cf6b8845ea87b188fe7d9c6d127076e6cdf2dc40f"
     }

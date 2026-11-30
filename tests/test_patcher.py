@@ -111,7 +111,7 @@ class ApplyTest(unittest.TestCase):
         wii.compact_source(source_normal, source_dictionary)
         decoder = cls.payload/'bin/xdelta3.exe'
         shutil.copyfile(ROOT/'payload/bin/xdelta3.exe', decoder)
-        delta = cls.payload/'korean-v0.9.5.xdelta'
+        delta = cls.payload/'korean-v0.95.xdelta'
         subprocess.run([ENCODER,'-e','-s',str(source_dictionary),str(target_normal),str(delta)], check=True, capture_output=True)
         cls.manifest = dict(id=patcher.APP_ID,version=patcher.VERSION,normalization='wii-data-planes-fst-source-v1',required_free_bytes=0,
             source_iso=dict(bytes=cls.source.stat().st_size,sha256=wii.sha256(cls.source)),
@@ -138,7 +138,7 @@ class ApplyTest(unittest.TestCase):
 
     def tearDown(self):
         self.write_manifest()
-        self.assertFalse(list(self.base.glob('.tvckr-v0.9.5-*')))
+        self.assertFalse(list(self.base.glob('.tvckr-v0.95-*')))
 
     def test_full_apply_exact_hash_and_original_preserved(self):
         output = self.base/'success.iso'

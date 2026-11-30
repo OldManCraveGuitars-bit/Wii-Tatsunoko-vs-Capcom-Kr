@@ -1,17 +1,17 @@
 ![한글 타이틀 화면](docs/images/title-screen.png)
 
-# 타츠노코 vs. 캡콤 얼티밋 올스타즈 — 한국어 패치 v0.9.5
+# 타츠노코 vs. 캡콤 얼티밋 올스타즈 — 한국어 패치 v0.95
 
 **Wii 일본판 · STKJ08 · Windows EXE 패처**
 
-[**v0.9.5 다운로드**](https://github.com/OldManCraveGuitars-bit/Wii-Tatsunoko-vs-Capcom-Kr/releases/tag/v0.9.5)
+[**v0.95 다운로드**](https://github.com/OldManCraveGuitars-bit/Wii-Tatsunoko-vs-Capcom-Kr/releases/tag/v0.95)
  · [변경 사항](CHANGELOG.md) · [검증 범위](docs/VERIFICATION.md) · [문제 제보](https://github.com/OldManCraveGuitars-bit/Wii-Tatsunoko-vs-Capcom-Kr/issues)
 
 일본판 원본에 한국어 텍스트·이름 이미지·런타임 자막을 적용합니다.
 원본 ISO 또는 RVZ를 선택하면 **현재 검증된 최종본과 같은 한글 ISO**를 별도로 만듭니다.
 게임 ROM은 포함하지 않습니다.
 
-**v0.9.5는 사전 배포판입니다.** 번역과 자막을 통합 적용했으며, 일부 음성 원문과 가사·표시 시점은 추가 검수가 남아 있습니다.
+**v0.95는 사전 배포판입니다.** 번역과 자막을 통합 적용했으며, 일부 음성 원문과 가사·표시 시점은 추가 검수가 남아 있습니다.
 
 ## 적용 내용
 
@@ -29,7 +29,7 @@
 ## 사용 방법
 
 1. 아래 해시와 맞는 **일본판 무수정 원본**을 준비합니다. 다른 지역판·수정판·잘린 ISO는 지원하지 않습니다.
-2. 릴리스에서 `Wii-Tatsunoko-vs-Capcom-Kr-Patcher-v0.9.5.exe`를 받습니다. Python 설치는 필요 없습니다.
+2. 릴리스에서 `Wii-Tatsunoko-vs-Capcom-Kr-Patcher-v0.95.exe`를 받습니다. Python 설치는 필요 없습니다.
 3. EXE에서 원본 `.iso` 또는 `.rvz`를 선택하고, 새 한글 `.iso`의 저장 위치를 지정합니다.
 4. 한 파일로 4.7GB를 저장할 수 있는 **NTFS/exFAT 출력 드라이브**에 **12 GiB 이상**을 확보한 뒤 **한국어 패치 시작**을 누릅니다. FAT32에는 결과 ISO를 저장할 수 없습니다.
 5. 완료 메시지를 확인합니다. 최종 SHA-256이 일치한 파일만 저장하며, 옆에 `.patch-info.json` 검증 기록을 만듭니다.
@@ -56,7 +56,7 @@ Windows 10/11 x64용입니다. RVZ 변환 중 Windows 런타임 누락 오류가
 
 ![전투 화면 — 원래 영문 UI 유지](docs/images/battle.png)
 
-### v0.9.5 UI 수정 비교
+### v0.95 UI 수정 비교
 
 원본과 수정한 리소스를 나란히 표시한 검수 그림입니다. 게임 실행 화면 캡처가 아닙니다.
 
@@ -75,7 +75,7 @@ Windows 10/11 x64용입니다. RVZ 변환 중 Windows 런타임 누락 오류가
 
 | 파일 | SHA-256 |
 | --- | --- |
-| v0.9.5 한글 ISO | `128827e82afa69a52ba69e55fc4bcb6843d86477e3434ea2a040f7a85de1c100` |
+| v0.95 한글 ISO | `128827e82afa69a52ba69e55fc4bcb6843d86477e3434ea2a040f7a85de1c100` |
 | 개발 시 검증한 한글 RVZ¹ | `af5e8894d2a54e0815b10eaeb36973cace6229111a99670098809d0d0be07064` |
 
 ¹ RVZ는 압축 도구·설정에 따라 파일 해시가 달라질 수 있습니다. 패처는 ISO를 출력하며, ISO 해시가 최종 검증 기준입니다.
@@ -84,7 +84,7 @@ EXE 및 배포 자료의 해시는 아래 배포 해시와 릴리스의 `SHA256S
 
 | 배포 파일 | SHA-256 |
 | --- | --- |
-| EXE 패처 | `64da4048299fe92e58dd6b7514608face57c7c8c00dad4b0f68ea7cca185267e` |
+| EXE 패처 | `01f9f02aa0505f5c8755daa02d6600a77afb76865df39468a1f7113a5baa7893` |
 | 외부 도구 소스 ZIP | `798524342ebd72ba374fbce1b542b8a5af4987f0cabfff6b41afcc65a122c276` |
 
 PowerShell에서 파일 해시는 `Get-FileHash -Algorithm SHA256 '파일 경로'`로 확인할 수 있습니다.
