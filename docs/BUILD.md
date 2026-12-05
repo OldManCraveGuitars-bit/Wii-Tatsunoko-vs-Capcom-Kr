@@ -33,8 +33,8 @@ EXE 사용자의 요구 공간은 12 GiB이며 빌드할 때와 다릅니다.
 $env:XDELTA_ENCODER = 'C:/tools/xdelta3.exe'
 python -m unittest discover -s tests -v
 python patcher/patcher.py --self-test --report payload-check.json
-.\dist\Wii-Tatsunoko-vs-Capcom-Kr-Patcher-v1.0.exe --self-test --report exe-check.json
-.\dist\Wii-Tatsunoko-vs-Capcom-Kr-Patcher-v1.0.exe `
+.\dist\Wii-Tatsunoko-vs-Capcom-Kr-Patcher-v1.01.exe --self-test --report exe-check.json
+.\dist\Wii-Tatsunoko-vs-Capcom-Kr-Patcher-v1.01.exe `
   --source original.rvz --output korean.iso --report apply-check.json
 ```
 

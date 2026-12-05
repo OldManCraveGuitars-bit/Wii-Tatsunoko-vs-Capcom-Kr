@@ -5,6 +5,6 @@ a = Analysis(['patcher/patcher.py'], pathex=['patcher'], binaries=[],
     hookspath=[], hooksconfig={}, runtime_hooks=[], excludes=[], noarchive=False)
 pyz = PYZ(a.pure)
 exe = EXE(pyz, a.scripts, a.binaries, a.datas, [],
-    name='Wii-Tatsunoko-vs-Capcom-Kr-Patcher-v1.0', debug=False,
+    name='Wii-Tatsunoko-vs-Capcom-Kr-Patcher-v1.01', debug=False,
     bootloader_ignore_signals=False, strip=False, upx=False, console=False,
     disable_windowed_traceback=False)

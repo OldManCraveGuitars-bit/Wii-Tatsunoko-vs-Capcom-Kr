@@ -1,4 +1,4 @@
-"""Standalone v1.0 patcher. Original inputs are opened read-only."""
+"""Standalone v1.01 patcher. Original inputs are opened read-only."""
 from __future__ import annotations
 
 import argparse
@@ -15,7 +15,7 @@ import time
 
 from wii import sha256, transform, compact_source
 
-VERSION = '1.0'
+VERSION = '1.01'
 APP_ID = 'Wii-Tatsunoko-vs-Capcom-Kr'
 RESOURCES = Path(getattr(sys, '_MEIPASS', Path(__file__).resolve().parents[1]))
 
@@ -82,7 +82,7 @@ def apply(source, output, *, payload=None, log=lambda value: None,
     log('패치 자료 무결성 확인 중…')
     verify_files(payload, manifest, check)
     progress(3)
-    workspace = Path(tempfile.mkdtemp(prefix='.tvckr-v1.0-', dir=output.parent)).resolve()
+    workspace = Path(tempfile.mkdtemp(prefix='.tvckr-v1.01-', dir=output.parent)).resolve()
     start = time.monotonic()
 
     def run(args):
@@ -135,10 +135,10 @@ def apply(source, output, *, payload=None, log=lambda value: None,
         normalized.unlink()
         if sha256(original, check) != manifest['source_dictionary_sha256']:
             raise RuntimeError('원본 Wii 데이터 준비 결과가 일치하지 않습니다.')
-        log('v1.0 한국어 변경분 적용 중…')
+        log('v1.01 한국어 변경분 적용 중…')
         patched = workspace / 'target.normal'
         run([payload / 'bin/xdelta3.exe', '-d', '-s', original,
-             payload / 'korean-v1.0.xdelta', patched])
+             payload / 'korean-v1.01.xdelta', patched])
         if patched.stat().st_size != manifest['target_iso']['bytes'] or sha256(patched, check) != manifest['target_normal_sha256']:
             raise RuntimeError('변경분 적용 결과 검증에 실패했습니다.')
         original.unlink()
@@ -168,7 +168,7 @@ def apply(source, output, *, payload=None, log=lambda value: None,
         return receipt
     finally:
         # Only this invocation's unique, resolved temporary directory is removed.
-        if workspace.parent == output.parent and workspace.name.startswith('.tvckr-v1.0-'):
+        if workspace.parent == output.parent and workspace.name.startswith('.tvckr-v1.01-'):
             try:
                 shutil.rmtree(workspace)
             except OSError as error:
@@ -179,13 +179,13 @@ def gui():
     import tkinter as tk
     from tkinter import filedialog, messagebox, ttk
     root = tk.Tk()
-    root.title('타츠노코 vs. 캡콤 비공식 한글판 v1.0')
+    root.title('타츠노코 vs. 캡콤 비공식 한글판 v1.01')
     root.geometry('820x615')
     root.minsize(740, 560)
     root.option_add('*Font', ('맑은 고딕', 10))
     frame = ttk.Frame(root, padding=22)
     frame.pack(fill='both', expand=True)
-    ttk.Label(frame, text='타츠노코 vs. 캡콤  |  한국어 패치 v1.0', font=('맑은 고딕', 17, 'bold')).pack(anchor='w')
+    ttk.Label(frame, text='타츠노코 vs. 캡콤  |  한국어 패치 v1.01', font=('맑은 고딕', 17, 'bold')).pack(anchor='w')
     ttk.Label(frame, text='Wii 일본판 STKJ08 · ISO / RVZ 입력 → 검증된 한글 ISO 출력').pack(anchor='w', pady=(5, 16))
     ttk.Label(frame, text='비공식 한글판 정식 버전 · 출력 드라이브에 12 GiB 이상 확보하세요.\n원본을 보존합니다. 일부 음성 원문·가사·표시 시점은 추가 검수가 남아 있습니다.',
               foreground='#555555').pack(anchor='w', pady=(0, 16))
@@ -198,11 +198,11 @@ def gui():
         name = filedialog.askopenfilename(title='일본판 원본 선택', filetypes=[('Wii ISO / RVZ', '*.iso *.rvz'), ('모든 파일', '*.*')])
         if name:
             source_var.set(name)
-            output_var.set(str(Path(name).with_name('Tatsunoko-vs-Capcom-Kr-v1.0.iso')))
+            output_var.set(str(Path(name).with_name('Tatsunoko-vs-Capcom-Kr-v1.01.iso')))
 
     def output_dialog():
         name = filedialog.asksaveasfilename(title='새 한글 ISO 저장 위치', defaultextension='.iso',
-                 initialfile='Tatsunoko-vs-Capcom-Kr-v1.0.iso', filetypes=[('Wii ISO', '*.iso')])
+                 initialfile='Tatsunoko-vs-Capcom-Kr-v1.01.iso', filetypes=[('Wii ISO', '*.iso')])
         if name:
             output_var.set(name)
 
@@ -297,7 +297,7 @@ def gui():
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description='Wii Tatsunoko vs. Capcom Korean v1.0')
+    parser = argparse.ArgumentParser(description='Wii Tatsunoko vs. Capcom Korean v1.01')
     parser.add_argument('--source')
     parser.add_argument('--output')
     parser.add_argument('--report', help='CLI result JSON path')
