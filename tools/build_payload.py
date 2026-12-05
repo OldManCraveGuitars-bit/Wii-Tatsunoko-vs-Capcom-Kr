@@ -1,4 +1,4 @@
-"""Build v0.95 payload from hash-verified original/final ISO images."""
+"""Build v1.0 payload from hash-verified original/final ISO images."""
 from pathlib import Path
 import argparse
 import json
@@ -36,8 +36,8 @@ def main():
         work=Path(temp).resolve()
         assert work.parent==output and work.name.startswith('.tvckr-payload-')
         original=work/'source.normal'
-        dictionary=work/'release-v0.95-original.dictionary'
-        target=work/'release-v0.95-target.normal'
+        dictionary=work/'release-v1.0-original.dictionary'
+        target=work/'release-v1.0-target.normal'
         print('Normalizing original...',flush=True)
         transform(args.source,original)
         compact_source(original,dictionary)
@@ -50,7 +50,7 @@ def main():
             raise RuntimeError('target normalization mismatch')
         print('Encoding VCDIFF...',flush=True)
         subprocess.run([str(args.xdelta.resolve()),'-e','-6','-B','2147483648','-W','16777216',
-            '-s',str(dictionary),str(target),str(output/'korean-v0.95.xdelta')],check=True)
+            '-s',str(dictionary),str(target),str(output/'korean-v1.0.xdelta')],check=True)
     expected['files']=[dict(file=str(f.relative_to(output)).replace('\\','/'),bytes=f.stat().st_size,
                             sha256=sha256(f)) for f in sorted(output.rglob('*')) if f.is_file()]
     (output/'manifest.json').write_text(json.dumps(expected,indent=2)+'\n',encoding='utf-8')

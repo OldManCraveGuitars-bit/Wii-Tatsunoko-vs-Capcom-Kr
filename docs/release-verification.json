@@ -1,23 +1,18 @@
 {
-  "version": "0.95",
-  "date": "2026-12-01",
-  "prerelease": true,
   "passed": true,
-  "original_game_disc_id": "STKJ08",
-  "source_rvz_after_apply": {
-    "file": "Tatsunoko vs. Capcom - Ultimate All-Stars (Japan).rvz",
-    "bytes": 1518258708,
-    "sha256": "8d00050286499e08a4cb18c1a70a6aadf802b8026cc44f56b813eba5ecacbd0e"
-  },
+  "version": "1.0",
+  "date_KST": "2026-12-05",
+  "prerelease": false,
   "verified_output": {
-    "file": "verified-v0.95.iso",
     "bytes": 4699979776,
-    "sha256": "128827e82afa69a52ba69e55fc4bcb6843d86477e3434ea2a040f7a85de1c100"
+    "sha256": "e91d6346ffb8a1e4c929313162b099090a427c643e4bc47da112c623076cfd5e"
   },
+  "source_input_sha256": "8d00050286499e08a4cb18c1a70a6aadf802b8026cc44f56b813eba5ecacbd0e",
+  "source_unchanged": true,
   "release_exe": {
-    "file": "Wii-Tatsunoko-vs-Capcom-Kr-Patcher-v0.95.exe",
-    "bytes": 64880363,
-    "sha256": "01f9f02aa0505f5c8755daa02d6600a77afb76865df39468a1f7113a5baa7893"
+    "file": "Wii-Tatsunoko-vs-Capcom-Kr-Patcher-v1.0.exe",
+    "bytes": 65112511,
+    "sha256": "4dc699f0b692984818c66f2a2324dd4c73d49249205696991c6f852861bbe099"
   },
   "unit_tests": {
     "passed": 11,
@@ -25,95 +20,116 @@
     "skipped": 0,
     "real_AES_and_VCDIFF": true
   },
-  "frozen_payload_self_test": {
+  "frozen_self_test": {
     "passed": true,
-    "version": "0.95",
+    "version": "1.0",
     "payload_integrity": true
   },
-  "frozen_RVZ_apply": {
+  "frozen_original_RVZ_apply": {
     "passed": true,
-    "version": "0.95",
-    "output": "verified-v0.95.iso",
+    "version": "1.0",
+    "output": "verified-v1.0.iso",
     "bytes": 4699979776,
-    "sha256": "128827e82afa69a52ba69e55fc4bcb6843d86477e3434ea2a040f7a85de1c100",
+    "sha256": "e91d6346ffb8a1e4c929313162b099090a427c643e4bc47da112c623076cfd5e",
     "source_iso_sha256": "1374c528d149de7196ed37a46583b85ae066eada40dcd7447ae6b1784845182d",
     "source_unchanged": true,
-    "elapsed_seconds": 111.61
+    "elapsed_seconds": 117.15
   },
-  "source_input_hash_unchanged": true,
-  "output_hash_independently_recomputed": true,
   "temporary_apply_workspace_removed": true,
   "screenshots": [
     {
-      "file": "docs/images/title-screen.png",
-      "frame": 2250,
-      "bytes": 509308,
-      "sha256": "c3823ed38b0397bf7f3238776b41c082fc7f2b0feb40c3340e268590b2e1a56d",
-      "actual_final_ISO_capture": true,
-      "capture_source_version": "0.9"
-    },
-    {
-      "file": "docs/images/main-menu.png",
-      "frame": 2400,
-      "bytes": 413129,
-      "sha256": "a6ab8a68c2c12e5a66c12cda8b8494ffd0e89edcfebdc162839807f688308f61",
-      "actual_final_ISO_capture": true,
-      "capture_source_version": "0.9"
-    },
-    {
-      "file": "docs/images/character-select.png",
-      "frame": 3000,
-      "bytes": 595377,
-      "sha256": "de99d19834e39a79532fde79b465080ca2922fdbeb4d7d44a818109fa6ac9c4f",
-      "actual_final_ISO_capture": true,
-      "capture_source_version": "0.9"
-    },
-    {
-      "file": "docs/images/versus.png",
-      "frame": 3200,
-      "bytes": 520904,
-      "sha256": "d2e49c9c3442e82cbbbcfdc5d24728d9d17bada393fd040b12c552dc0563dd16",
-      "actual_final_ISO_capture": true,
-      "capture_source_version": "0.9"
-    },
-    {
       "file": "docs/images/battle-caption.png",
-      "frame": 3800,
-      "bytes": 544009,
       "sha256": "cf8025c60766d2318fa46e99a9c2204d559719de425b685c6d2d67acd40c174e",
-      "actual_final_ISO_capture": true,
-      "capture_source_version": "0.9"
+      "kind": "PC_game_capture",
+      "source_version": "v0.9"
     },
     {
       "file": "docs/images/battle.png",
-      "frame": 4400,
-      "bytes": 523367,
       "sha256": "89b74a080506e42f43823f5bd10bed5489075386ead96be754997c4319568801",
-      "actual_final_ISO_capture": true,
-      "capture_source_version": "0.9"
+      "kind": "PC_game_capture",
+      "source_version": "v0.9"
+    },
+    {
+      "file": "docs/images/character-select.png",
+      "sha256": "de99d19834e39a79532fde79b465080ca2922fdbeb4d7d44a818109fa6ac9c4f",
+      "kind": "PC_game_capture",
+      "source_version": "v0.9"
+    },
+    {
+      "file": "docs/images/extra-banners-comparison.png",
+      "sha256": "a3e848fc53e687feae403f45d3c5f65808b0936fdb225b787d2d91680af97f4f",
+      "kind": "resource_comparison",
+      "source_version": "2026-12-03 extra UI fix"
+    },
+    {
+      "file": "docs/images/extra-pause.png",
+      "sha256": "beae47e6ccbcee9fe0ec561052932047c576b5d8d285e5d60151482d5d23cf2b",
+      "kind": "PC_game_capture",
+      "source_version": "2026-12-03 extra UI fix"
+    },
+    {
+      "file": "docs/images/extra-quit.png",
+      "sha256": "0c4a4fae6a9a0a491e995112872bf3df071a66e3ae7a905063b337d4b319cf12",
+      "kind": "PC_game_capture",
+      "source_version": "2026-12-03 extra UI fix"
+    },
+    {
+      "file": "docs/images/extra-saving.png",
+      "sha256": "d58071b1ca89a8c54f9580925ddb26db3a164a7b8daadb2d705f01267a5147aa",
+      "kind": "PC_game_capture",
+      "source_version": "2026-12-03 extra UI fix"
+    },
+    {
+      "file": "docs/images/extra-storage-check.png",
+      "sha256": "708725fbfe4dd73a0602a29f6fb7214e060e7ee720099560094a6a88ced735c1",
+      "kind": "PC_game_capture",
+      "source_version": "2026-12-03 extra UI fix"
+    },
+    {
+      "file": "docs/images/main-menu.png",
+      "sha256": "a6ab8a68c2c12e5a66c12cda8b8494ffd0e89edcfebdc162839807f688308f61",
+      "kind": "PC_game_capture",
+      "source_version": "v0.9"
+    },
+    {
+      "file": "docs/images/title-screen.png",
+      "sha256": "c3823ed38b0397bf7f3238776b41c082fc7f2b0feb40c3340e268590b2e1a56d",
+      "kind": "PC_game_capture",
+      "source_version": "v0.9"
+    },
+    {
+      "file": "docs/images/ui-fixes-comparison.png",
+      "sha256": "d27851d72bccba53abebacbc4e13807312a4ca297468fa4c26d2ecd3d8610720",
+      "kind": "resource_comparison",
+      "source_version": "v0.95"
+    },
+    {
+      "file": "docs/images/versus.png",
+      "sha256": "d2e49c9c3442e82cbbbcfdc5d24728d9d17bada393fd040b12c552dc0563dd16",
+      "kind": "PC_game_capture",
+      "source_version": "v0.9"
     }
   ],
-  "UI_resource_comparison": {
-    "file": "docs/images/ui-fixes-comparison.png",
-    "sha256": "d27851d72bccba53abebacbc4e13807312a4ca297468fa4c26d2ecd3d8610720",
-    "actual_game_capture": false
-  },
-  "native_data_scope": {
-    "UI_images": 248,
-    "HOME_textboxes": 11,
+  "native_scope": {
+    "files": 1130,
+    "modified_FPKs": 285,
+    "active_cues": 1169,
+    "UI_images": 254,
+    "HOME": 11,
     "command_atlases": 68,
-    "controller_guide_variants": 12,
-    "active_subtitles": 1169,
-    "hidden_nonverbal_cues": 139,
-    "hidden_effect_ASR_cues": 26,
-    "held_unclear_source_cues": 11,
-    "native_runtime_and12hooks_unchanged": true,
+    "hooks": 15,
+    "Frank": "난 여기서 나가겠어.",
+    "only_one_caption_changed_from_Dec3": true,
     "original_media_unchanged": true,
-    "target_ISO_matches_latest_local_UI_audit": true,
-    "original_apploader_passed": true,
+    "original_apploader_sections": 13,
     "disc_data_hash_errors": 0,
-    "expected_modified_official_signature_warning": true,
-    "physical_Wii_test_performed": false,
-    "full_scene_and_audio_review_complete": false
+    "physical_Wii_test": false,
+    "all_scene_and_source_audio_review_complete": false
+  },
+  "proof_sha256": {
+    "native-build.json": "38835e831b54bf957260f3feacae563ca4db31af7f0992d09a5962ded38b7609",
+    "ROM-comparison.json": "dc5d156274cac4cd840b6a9d5ddf74c2e48f4094e7217a6e7e8d79a743524490",
+    "ROM-apploader.json": "7dc78463f7e4e0fcf510ea09ef5be64020a611ab8ec28c73bc8ebeaca20323a7",
+    "all-files-check.json": "90cd6b6eef7064886075ff48e8b3e4a4fb6f6384ace31fb8c6063f34f30484e9"
   }
 }
