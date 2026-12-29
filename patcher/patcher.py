@@ -1,4 +1,4 @@
-"""Standalone v1.01 patcher. Original inputs are opened read-only."""
+"""Standalone v1.02 patcher. Original inputs are opened read-only."""
 from __future__ import annotations
 
 import argparse
@@ -7,15 +7,17 @@ import os
 from pathlib import Path
 import queue
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
 import threading
 import time
 
-from wii import sha256, transform, compact_source
+from wii import sha256, transform, compact_source, exact, copy_count
 
-VERSION = '1.01'
+VERSION = '1.02'
+TARGETS = {'dolphin': 'Dolphin', 'vwii': 'vWii'}
 APP_ID = 'Wii-Tatsunoko-vs-Capcom-Kr'
 RESOURCES = Path(getattr(sys, '_MEIPASS', Path(__file__).resolve().parents[1]))
 
@@ -60,15 +62,43 @@ def publish_file(temporary, destination):
         Path(temporary).unlink()
 
 
-def apply(source, output, *, payload=None, log=lambda value: None,
+def apply_vwii_delta(scratch, delta, check):
+    """Apply a bounded list of non-overlapping edits to our private working ISO."""
+    size = scratch.stat().st_size
+    with delta.open('rb') as diff, scratch.open('r+b') as output:
+        count, = struct.unpack('<I', exact(diff, 4))
+        if not 1 <= count <= 256:
+            raise ValueError('vWii 변경분 개수가 올바르지 않습니다.')
+        end = 0
+        for _ in range(count):
+            check()
+            offset, length = struct.unpack('<QI', exact(diff, 12))
+            if offset < end or not 0 < length <= 2 * 1024 * 1024 or offset + length > size:
+                raise ValueError('vWii 변경 범위가 올바르지 않습니다.')
+            mask = exact(diff, length)
+            output.seek(offset)
+            original = exact(output, length)
+            output.seek(offset)
+            output.write(bytes(x ^ y for x, y in zip(original, mask)))
+            end = offset + length
+        if diff.read(1):
+            raise ValueError('vWii 변경분 끝에 예상하지 못한 데이터가 있습니다.')
+
+
+def apply(source, output, *, target='dolphin', payload=None, log=lambda value: None,
           progress=lambda value: None, cancel=None):
     payload = Path(payload or RESOURCES / 'payload').resolve()
     manifest = manifest_at(payload)
+    if target not in TARGETS:
+        raise ValueError('지원하지 않는 실행 환경입니다.')
+    vwii = target == 'vwii'
+    expected = manifest['vwii_iso' if vwii else 'target_iso']
+    log('실행 환경 · ' + TARGETS[target])
     source, output = Path(source).resolve(), Path(output).resolve()
     if source == output:
         raise ValueError('원본과 다른 새 ISO 파일을 지정하세요.')
     if not source.is_file() or source.suffix.lower() not in ('.iso', '.rvz'):
-        raise ValueError('일본판 원본 ISO 또는 RVZ 파일을 선택하세요.')
+        raise ValueError('ISO 또는 RVZ 파일을 선택하세요.')
     if output.suffix.lower() != '.iso':
         raise ValueError('출력 파일의 확장자는 .iso여야 합니다.')
     if output.exists() or output.is_symlink():
@@ -82,7 +112,7 @@ def apply(source, output, *, payload=None, log=lambda value: None,
     log('패치 자료 무결성 확인 중…')
     verify_files(payload, manifest, check)
     progress(3)
-    workspace = Path(tempfile.mkdtemp(prefix='.tvckr-v1.01-', dir=output.parent)).resolve()
+    workspace = Path(tempfile.mkdtemp(prefix='.tvckr-v1.02-', dir=output.parent)).resolve()
     start = time.monotonic()
 
     def run(args):
@@ -116,45 +146,68 @@ def apply(source, output, *, payload=None, log=lambda value: None,
             with source.open('rb') as stream:
                 if stream.read(4) != b'RVZ\x01':
                     raise ValueError('올바른 RVZ 파일이 아닙니다.')
-            log('원본 RVZ를 작업용 ISO로 풀고 있습니다…')
+            log('입력 RVZ를 작업용 ISO로 풀고 있습니다…')
             iso = workspace / 'source.iso'
             run([payload / 'bin/DolphinTool.exe', 'convert', '-u', workspace / 'dolphin-user',
                  '-i', source, '-o', iso, '-f', 'iso'])
         check()
-        log('일본판 원본 ISO SHA-256 확인 중…')
-        expected = manifest['source_iso']
-        if iso.stat().st_size != expected['bytes'] or sha256(iso, check, lambda v: progress(5 + 15*v)) != expected['sha256']:
-            raise ValueError('대상 원본 해시와 다릅니다. STKJ08 일본판 무수정 원본이 필요합니다.')
-        normalized = workspace / 'source.normal'
-        log('원본 Wii 데이터 준비 중…')
-        transform(iso, normalized, check=check, progress=lambda v: progress(20 + 15*v))
-        if iso != source:
-            iso.unlink()
-        original = workspace / 'source.dictionary'
-        compact_source(normalized, original, check=check)
-        normalized.unlink()
-        if sha256(original, check) != manifest['source_dictionary_sha256']:
-            raise RuntimeError('원본 Wii 데이터 준비 결과가 일치하지 않습니다.')
-        log('v1.01 한국어 변경분 적용 중…')
-        patched = workspace / 'target.normal'
-        run([payload / 'bin/xdelta3.exe', '-d', '-s', original,
-             payload / 'korean-v1.01.xdelta', patched])
-        if patched.stat().st_size != manifest['target_iso']['bytes'] or sha256(patched, check) != manifest['target_normal_sha256']:
-            raise RuntimeError('변경분 적용 결과 검증에 실패했습니다.')
-        original.unlink()
-        progress(60)
-        log('Wii 디스크 암호화와 원본 구조 복원 중…')
+        log('입력 ISO SHA-256 확인 중…')
+        size = iso.stat().st_size
+        japanese = manifest['source_iso']
+        base = manifest['target_iso']
+        candidates = [japanese, base] if vwii else [japanese]
+        message = ('STKJ08 일본판 원본 또는 한글 v1.01 정식판이 필요합니다.' if vwii
+                   else 'STKJ08 일본판 무수정 원본이 필요합니다.')
+        if not any(size == row['bytes'] for row in candidates):
+            raise ValueError(message)
+        input_hash = sha256(iso, check, lambda v: progress(5 + 15*v))
+        identity = dict(bytes=size, sha256=input_hash)
         final = workspace / 'korean.iso'
-        transform(patched, final, restore=True, check=check, progress=lambda v: progress(60 + 25*v))
-        patched.unlink()
+        if vwii and identity == base:
+            log('한글 v1.01 정식판을 확인했습니다. 작업용 ISO를 준비합니다…')
+            if iso == source:
+                with iso.open('rb') as src, final.open('xb') as dst:
+                    copy_count(src, dst, size, check)
+            else:
+                final = iso
+        elif identity == japanese:
+            normalized = workspace / 'source.normal'
+            log('원본 Wii 데이터 준비 중…')
+            transform(iso, normalized, check=check, progress=lambda v: progress(20 + 15*v))
+            if iso != source:
+                iso.unlink()
+            original = workspace / 'source.dictionary'
+            compact_source(normalized, original, check=check)
+            normalized.unlink()
+            if sha256(original, check) != manifest['source_dictionary_sha256']:
+                raise RuntimeError('원본 Wii 데이터 준비 결과가 일치하지 않습니다.')
+            log('한국어 기본 변경분 적용 중…')
+            patched = workspace / 'target.normal'
+            run([payload / 'bin/xdelta3.exe', '-d', '-s', original,
+                 payload / 'korean-v1.01.xdelta', patched])
+            if patched.stat().st_size != manifest['target_iso']['bytes'] or sha256(patched, check) != manifest['target_normal_sha256']:
+                raise RuntimeError('변경분 적용 결과 검증에 실패했습니다.')
+            original.unlink()
+            progress(60)
+            log('Wii 디스크 암호화와 원본 구조 복원 중…')
+            transform(patched, final, restore=True, check=check, progress=lambda v: progress(60 + 25*v))
+            patched.unlink()
+        else:
+            raise ValueError('입력 ISO 해시가 다릅니다. ' + message)
+        if vwii:
+            if identity == japanese and sha256(final, check) != base['sha256']:
+                raise RuntimeError('vWii 적용 전 기본 ISO 검증에 실패했습니다.')
+            progress(85)
+            log('Wii U vWii용 자막 표시 방식 적용 중…')
+            apply_vwii_delta(final, payload / 'vwii-v1.02.bin', check)
         log('최종 ISO SHA-256 확인 중…')
         digest = sha256(final, check, lambda v: progress(85 + 14*v))
-        if final.stat().st_size != manifest['target_iso']['bytes'] or digest != manifest['target_iso']['sha256']:
+        if final.stat().st_size != expected['bytes'] or digest != expected['sha256']:
             raise RuntimeError('최종 ISO 해시가 다릅니다. 출력 파일을 게시하지 않았습니다.')
         check()
         publish_file(final, output)
         receipt = dict(version=VERSION, output=output.name, bytes=output.stat().st_size,
-                       sha256=digest, source_iso_sha256=expected['sha256'],
+                       target=target, sha256=digest, source_iso_sha256=input_hash,
                        source_unchanged=True, elapsed_seconds=round(time.monotonic()-start, 2))
         # The verified game is usable even when writing optional metadata fails.
         try:
@@ -168,7 +221,7 @@ def apply(source, output, *, payload=None, log=lambda value: None,
         return receipt
     finally:
         # Only this invocation's unique, resolved temporary directory is removed.
-        if workspace.parent == output.parent and workspace.name.startswith('.tvckr-v1.01-'):
+        if workspace.parent == output.parent and workspace.name.startswith('.tvckr-v1.02-'):
             try:
                 shutil.rmtree(workspace)
             except OSError as error:
@@ -179,30 +232,51 @@ def gui():
     import tkinter as tk
     from tkinter import filedialog, messagebox, ttk
     root = tk.Tk()
-    root.title('타츠노코 vs. 캡콤 비공식 한글판 v1.01')
-    root.geometry('820x615')
-    root.minsize(740, 560)
+    root.title('타츠노코 vs. 캡콤 비공식 한글판 v1.02')
+    root.geometry('820x680')
+    root.minsize(740, 610)
     root.option_add('*Font', ('맑은 고딕', 10))
     frame = ttk.Frame(root, padding=22)
     frame.pack(fill='both', expand=True)
-    ttk.Label(frame, text='타츠노코 vs. 캡콤  |  한국어 패치 v1.01', font=('맑은 고딕', 17, 'bold')).pack(anchor='w')
-    ttk.Label(frame, text='Wii 일본판 STKJ08 · ISO / RVZ 입력 → 검증된 한글 ISO 출력').pack(anchor='w', pady=(5, 16))
-    ttk.Label(frame, text='비공식 한글판 정식 버전 · 출력 드라이브에 12 GiB 이상 확보하세요.\n원본을 보존합니다. 일부 음성 원문·가사·표시 시점은 추가 검수가 남아 있습니다.',
-              foreground='#555555').pack(anchor='w', pady=(0, 16))
+    ttk.Label(frame, text='타츠노코 vs. 캡콤  |  한국어 패치 v1.02', font=('맑은 고딕', 17, 'bold')).pack(anchor='w')
+    ttk.Label(frame, text='Wii 일본판 STKJ08 · 원본 ISO / RVZ 입력 → 한글 ISO 출력').pack(anchor='w', pady=(5, 16))
+    ttk.Label(frame, text='입력 파일은 보존됩니다. 출력 드라이브에 12 GiB 이상 확보하세요.',
+              foreground='#555555').pack(anchor='w', pady=(0, 12))
     source_var, output_var = tk.StringVar(), tk.StringVar()
     events, cancellation = queue.Queue(), threading.Event()
     busy = False
     widgets = []
 
+    target_var = tk.StringVar(value='dolphin')
+    modes = ttk.Frame(frame)
+    modes.pack(fill='x')
+    ttk.Label(modes, text='실행 환경').pack(side='left', padx=(0, 20))
+    for value, label in [('dolphin', '돌핀 (PC / Android)'), ('vwii', 'Wii U (vWii)')]:
+        radio = ttk.Radiobutton(modes, text=label, variable=target_var, value=value)
+        radio.pack(side='left', padx=(0, 18))
+        widgets.append(radio)
+    ttk.Label(frame, text='Wii U (vWii)를 선택하면 한글 v1.01 정식판 ISO / RVZ도 입력할 수 있습니다.',
+              foreground='#555555').pack(anchor='w', pady=(5, 12))
+
+    def suggested(mode):
+        return f'Tatsunoko-vs-Capcom-Kr-v{VERSION}-{TARGETS[mode]}.iso'
+
+    def update_suggestion(*_):
+        current = Path(output_var.get())
+        if current.name in (suggested(mode) for mode in TARGETS):
+            output_var.set(str(current.with_name(suggested(target_var.get()))))
+
+    target_var.trace_add('write', update_suggestion)
+
     def source_dialog():
-        name = filedialog.askopenfilename(title='일본판 원본 선택', filetypes=[('Wii ISO / RVZ', '*.iso *.rvz'), ('모든 파일', '*.*')])
+        name = filedialog.askopenfilename(title='입력 ISO / RVZ 선택', filetypes=[('Wii ISO / RVZ', '*.iso *.rvz'), ('모든 파일', '*.*')])
         if name:
             source_var.set(name)
-            output_var.set(str(Path(name).with_name('Tatsunoko-vs-Capcom-Kr-v1.01.iso')))
+            output_var.set(str(Path(name).with_name(suggested(target_var.get()))))
 
     def output_dialog():
         name = filedialog.asksaveasfilename(title='새 한글 ISO 저장 위치', defaultextension='.iso',
-                 initialfile='Tatsunoko-vs-Capcom-Kr-v1.01.iso', filetypes=[('Wii ISO', '*.iso')])
+                 initialfile=suggested(target_var.get()), filetypes=[('Wii ISO', '*.iso')])
         if name:
             output_var.set(name)
 
@@ -236,6 +310,7 @@ def gui():
         if not source or not output:
             messagebox.showerror('파일 선택', '원본과 저장 위치를 지정하세요.')
             return
+        target = target_var.get()
         busy = True
         cancellation.clear()
         progress_var.set(0)
@@ -245,7 +320,7 @@ def gui():
 
         def worker():
             try:
-                result = apply(source, output, log=lambda v: events.put(('log', v)),
+                result = apply(source, output, target=target, log=lambda v: events.put(('log', v)),
                                progress=lambda v: events.put(('progress', v)), cancel=cancellation)
                 events.put(('done', result))
             except Cancelled as error:
@@ -297,9 +372,10 @@ def gui():
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description='Wii Tatsunoko vs. Capcom Korean v1.01')
+    parser = argparse.ArgumentParser(description='Wii Tatsunoko vs. Capcom Korean v1.02')
     parser.add_argument('--source')
     parser.add_argument('--output')
+    parser.add_argument('--target', choices=TARGETS, default='dolphin')
     parser.add_argument('--report', help='CLI result JSON path')
     parser.add_argument('--self-test', action='store_true', help='Verify embedded payload hashes')
     args = parser.parse_args(argv)
@@ -320,7 +396,7 @@ def main(argv=None):
         else:
             if not args.source or not args.output:
                 parser.error('--source and --output must be provided together')
-            result = dict(passed=True, **apply(args.source, args.output,
+            result = dict(passed=True, **apply(args.source, args.output, target=args.target,
                             log=lambda value: print(value, flush=True) if sys.stdout else None))
         status = 0
     except Exception as error:

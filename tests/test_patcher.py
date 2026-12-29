@@ -18,6 +18,8 @@ import patcher
 import wii
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT/'tools'))
+from build_payload import make_vwii_delta
 ENCODER = os.environ.get('XDELTA_ENCODER')
 
 
@@ -112,12 +114,20 @@ class ApplyTest(unittest.TestCase):
         decoder = cls.payload/'bin/xdelta3.exe'
         shutil.copyfile(ROOT/'payload/bin/xdelta3.exe', decoder)
         delta = cls.payload/'korean-v1.01.xdelta'
+        vwii = cls.base/'expected-vwii.iso'
+        data[0] ^= 2
+        data[17] ^= 1
+        data[-1] ^= 15
+        vwii.write_bytes(data)
+        extra = cls.payload/'vwii-v1.02.bin'
+        make_vwii_delta(cls.target, vwii, extra)
         subprocess.run([ENCODER,'-e','-s',str(source_dictionary),str(target_normal),str(delta)], check=True, capture_output=True)
         cls.manifest = dict(id=patcher.APP_ID,version=patcher.VERSION,normalization='wii-data-planes-fst-source-v1',required_free_bytes=0,
             source_iso=dict(bytes=cls.source.stat().st_size,sha256=wii.sha256(cls.source)),
             target_iso=dict(bytes=cls.target.stat().st_size,sha256=wii.sha256(cls.target)),
+            vwii_iso=dict(bytes=vwii.stat().st_size,sha256=wii.sha256(vwii)),
             source_dictionary_sha256=wii.sha256(source_dictionary), target_normal_sha256=wii.sha256(target_normal),
-            files=[dict(file=str(f.relative_to(cls.payload)).replace('\\','/'),bytes=f.stat().st_size,sha256=wii.sha256(f)) for f in (decoder,delta)])
+            files=[dict(file=str(f.relative_to(cls.payload)).replace('\\','/'),bytes=f.stat().st_size,sha256=wii.sha256(f)) for f in (decoder,delta,extra)])
         cls.write_manifest()
 
     @classmethod
@@ -138,7 +148,61 @@ class ApplyTest(unittest.TestCase):
 
     def tearDown(self):
         self.write_manifest()
-        self.assertFalse(list(self.base.glob('.tvckr-v1.01-*')))
+        self.assertFalse(list(self.base.glob('.tvckr-*')))
+
+    def test_vwii_from_japanese_and_korean(self):
+        for source in (self.source, self.target):
+            output = self.base/('vwii-'+source.name)
+            original = wii.sha256(source)
+            progress = []
+            receipt = patcher.apply(source, output, payload=self.payload, target='vwii',
+                                    progress=progress.append)
+            self.assertEqual(progress, sorted(progress))
+            self.assertEqual(receipt['target'], 'vwii')
+            self.assertEqual(receipt['source_iso_sha256'], original)
+            self.assertEqual(wii.sha256(source), original)
+            self.assertEqual(wii.sha256(output), self.manifest['vwii_iso']['sha256'])
+
+    def test_wrong_mode_or_unrecognized_source(self):
+        output = self.base/'bad-mode.iso'
+        bad = self.base/'different.iso'
+        bad.write_bytes(bytes(self.target.stat().st_size))
+        for target, source in [('invalid', self.source), ('dolphin', self.target), ('vwii', bad)]:
+            with self.assertRaises(ValueError):
+                patcher.apply(source, output, payload=self.payload, target=target)
+            self.assertFalse(output.exists())
+
+    def test_vwii_final_guard(self):
+        self.write_manifest(vwii_iso=dict(self.manifest['vwii_iso'], sha256='f'*64))
+        output = self.base/'reject-vwii.iso'
+        with self.assertRaisesRegex(RuntimeError, '최종 ISO 해시'):
+            patcher.apply(self.target, output, payload=self.payload, target='vwii')
+        self.assertFalse(output.exists())
+        self.assertEqual(wii.sha256(self.target), self.manifest['target_iso']['sha256'])
+
+    def test_vwii_malformed_diff(self):
+        scratch, delta = self.base/'scratch', self.base/'delta'
+        one = struct.pack('<QI', 0, 1) + b'x'
+        for payload in (b'', bytes(4), struct.pack('<I', 257),
+                        struct.pack('<I', 2) + one + one, struct.pack('<I', 1) + one + b'!',
+                        struct.pack('<I', 1) + one[:-1], struct.pack('<IQI', 1, 4, 1) + b'x'):
+            scratch.write_bytes(bytes(4))
+            delta.write_bytes(payload)
+            with self.assertRaises(ValueError):
+                patcher.apply_vwii_delta(scratch, delta, lambda: None)
+            self.assertEqual(scratch.stat().st_size, 4)
+
+    def test_vwii_cancel_upgrade(self):
+        event = threading.Event()
+        output = self.base/'cancel-upgrade.iso'
+        def log(message):
+            if '표시 방식' in message:
+                event.set()
+        with self.assertRaises(patcher.Cancelled):
+            patcher.apply(self.target, output, payload=self.payload, target='vwii',
+                          log=log, cancel=event)
+        self.assertFalse(output.exists())
+        self.assertEqual(wii.sha256(self.target), self.manifest['target_iso']['sha256'])
 
     def test_full_apply_exact_hash_and_original_preserved(self):
         output = self.base/'success.iso'
